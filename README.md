@@ -1,4 +1,12 @@
-# StayAwake
+<h1 align="center">StayAwake</h1>
+
+<p align="center"><em>A lightweight tray utility for managing Windows and Linux power states.</em></p>
+
+<p align="center">
+  <a href="https://en.wikipedia.org/wiki/C_(programming_language)"><img src="https://img.shields.io/badge/C-00599C?logo=c&logoColor=white" alt="C"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%2B%20Linux-0078D6?logo=windows&logoColor=white" alt="Windows and Linux">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="MPL-2.0"></a>
+</p>
 
 StayAwake is a performance-focused, lightweight utility designed to manage system power states with surgical precision. While tools like "DontSleep" offer a wide array of complex features, StayAwake is built for users seeking an absolute minimalist approach — prioritizing a tiny memory footprint and direct system interaction.
 
