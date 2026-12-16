@@ -27,17 +27,17 @@
 enum {
     ID_TRAY_ICON              = 101,
     ID_TRAY_EXIT              = 102,
-    ID_TIMER_TICK             = 1001,
+    ID_TIMER_TICK             = 1'001,
     DEFAULT_IDLE_LIMIT        = 300,
     BIT_DEPTH_32              = 32,
-    MS_PER_SEC                = 1000,
+    MS_PER_SEC                = 1'000,
     RESTART_DELAY_MS          = 500,
     APP_VERSION_MAJOR         = 1,
     APP_VERSION_MINOR         = 2,
     APP_VERSION_PATCH         = 4,
     CONFIG_RELOAD_DEBOUNCE_MS = 250,
-    LINUX_IDLE_POLL_MS        = 1000,
-    DBUS_CALL_TIMEOUT_MS      = 1000
+    LINUX_IDLE_POLL_MS        = 1'000,
+    DBUS_CALL_TIMEOUT_MS      = 1'000,
 };
 
 #ifdef _WIN32

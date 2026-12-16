@@ -14,14 +14,18 @@ tasks:
     desc: Build StayAwake for Linux
     deps: [ check ]
     cmds:
-      - mise x -- zig build
+      - mise x -- xmake f -p linux -a x86_64 -y
+      - mise x -- xmake
     sources:
       - src/*
+      - xmake.lua
+    generates:
+      - dist/StayAwake-linux-x86_64
 
   run:
     desc: Run StayAwake on Linux
     deps: [ build ]
-    cmd: ./zig-out/bin/StayAwake-linux-x86_64
+    cmd: ./dist/StayAwake-linux-x86_64
 
   install-deps:
     desc: Install Linux build dependencies

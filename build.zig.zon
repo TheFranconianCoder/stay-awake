@@ -1,7 +1,0 @@
-.{
-    .name = .stay_awake,
-    .version = "0.15.2",
-    .dependencies = .{},
-    .paths = .{""},
-    .fingerprint = 0x6bac0bbfedb11478,
-}

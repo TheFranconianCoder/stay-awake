@@ -14,15 +14,19 @@ tasks:
     desc: Build StayAwake for Windows
     deps: [ check ]
     cmds:
-      - |
-        if [ -f "./zig-out/bin/StayAwake-windows-x86_64.exe" ]; then
-          mv ./zig-out/bin/StayAwake-windows-x86_64.exe ./zig-out/bin/StayAwake-windows-x86_64.exe~
-        fi
-      - mise x -- zig build
+      - mise x -- xmake f -p windows -a x86_64 -y
+      - mise x -- xmake
     sources:
       - src/*
+      - xmake.lua
+      - resource.rc
 
   run:
     desc: Run StayAwake on Windows
     deps: [ build ]
-    cmd: cmd /c start "" "./zig-out/bin/StayAwake-windows-x86_64.exe"
+    cmd: cmd /c start "" "./dist/StayAwake-windows-x86_64.exe"
+
+  install-deps:
+    desc: Install Windows cross-compile dependencies (mingw-w64 on a Linux host)
+    platforms: [ linux ]
+    cmd: sudo apt install -y gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64

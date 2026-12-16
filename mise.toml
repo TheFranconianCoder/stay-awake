@@ -1,6 +1,6 @@
 [tools]
-zig = "latest"
-bun = "latest"
 github-cli = "latest"
-cmake = "latest"
-ninja = "latest"
+xmake = { version = "latest", bin = "xmake" }
+
+[tool_alias]
+xmake = "github:xmake-io/xmake"

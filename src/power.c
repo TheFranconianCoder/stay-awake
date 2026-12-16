@@ -33,7 +33,7 @@ LRESULT CALLBACK wndProc(HWND hwnd, const UINT msg, const WPARAM wParam,
     switch (msg) {
     case WM_TRAYICON:
         if (lParam == WM_LBUTTONUP) {
-            if (GetKeyState(VK_SHIFT) & 0x8000) {
+            if (GetKeyState(VK_SHIFT) & 0x80'00) {
                 SendMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, 2);
                 monitorIsOff = TRUE;
             } else {
@@ -62,7 +62,7 @@ LRESULT CALLBACK wndProc(HWND hwnd, const UINT msg, const WPARAM wParam,
 
     case WM_TIMER:
         if (wParam == ID_TIMER_TICK) {
-            LASTINPUTINFO inputInfo = {sizeof(LASTINPUTINFO)};
+            LASTINPUTINFO inputInfo = {.cbSize = sizeof(LASTINPUTINFO)};
             if (GetLastInputInfo(&inputInfo)) {
                 // ReSharper disable once CppLocalVariableMayBeConst
                 DWORD64 currentTicks = GetTickCount64();

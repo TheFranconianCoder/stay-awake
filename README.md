@@ -78,6 +78,26 @@ StayAwake is optimized for use with **mise**:
 mise use -g github:TheFranconianCoder/stay-awake
 ```
 
+### 🐧 Linux runtime dependencies
+
+The Linux binary links **GTK3** and **libayatana-appindicator** dynamically, so these shared libraries must be present on the target system:
+
+```bash
+# Ubuntu / Debian 24.04+
+sudo apt install libgtk-3-0t64 libayatana-appindicator3-1
+
+# Ubuntu / Debian <= 22.04
+sudo apt install libgtk-3-0 libayatana-appindicator3-1
+```
+
+`libglib2.0-0`, `libpango`, `libcairo` and the rest of the GTK stack are pulled in automatically as dependencies.
+
+For the tray icon to appear, a StatusNotifier/AppIndicator host is also required:
+
+* **KDE Plasma**: built in.
+* **GNOME**: install the [AppIndicator and KStatusNotifierItem Support](https://extensions.gnome.org/extension/615/appindicator-support/) extension.
+* **Other DEs**: any implementation of `org.kde.StatusNotifierItem`.
+
 ### 🔄 Seamless Updates (Force Takeover)
 
 StayAwake enforces a single instance per platform:
@@ -96,11 +116,11 @@ The application manages its own persistence on every launch:
 
 ## 🏗 Build Instructions
 
-The project is built using the **Zig** toolchain.
+The project is built with **xmake**.
 
 ### Prerequisites
 
-**Windows**: No additional dependencies.
+**Windows**: mingw-w64 (or MSVC) — no additional dependencies.
 
 **Linux** (Ubuntu/Debian):
 
@@ -108,26 +128,35 @@ The project is built using the **Zig** toolchain.
 sudo apt install libgtk-3-dev libayatana-appindicator3-dev
 ```
 
+To cross-compile Windows binaries from Linux, also install the mingw-w64 toolchain:
+
+```bash
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+```
+
 ### Build
 
 ```bash
-zig build
+xmake
 ```
 
 Or via **mise** + **Task**:
 
 ```bash
 task build
+task install-deps   # installs GTK3 + mingw-w64 on Linux
 ```
 
-The `build.zig` is configured to generate stripped, LTO-optimized binaries to maintain a minimal footprint.
+The `xmake.lua` produces stripped, LTO-optimized binaries for a minimal footprint; artifacts are written to `dist/`.
 
 ### Cross-compilation
 
 ```bash
 # Build for Windows from Linux
-zig build -Dtarget=x86_64-windows-gnu
+xmake f -p windows -a x86_64 -y
+xmake
 
 # Build for Linux (native)
-zig build
+xmake f -p linux -a x86_64 -y
+xmake
 ```

@@ -45,7 +45,7 @@ static void enableDpiAwareness(void) {
         typedef BOOL(WINAPI * SetProcessDpiAwarenessContextProc)(DPI_AWARENESS_CONTEXT);
         // ReSharper disable once CppLocalVariableMayBeConst
         SetProcessDpiAwarenessContextProc setDpiContext =
-            (SetProcessDpiAwarenessContextProc)GetProcAddress(H_USER32, "SetProcessDpiAwarenessContext");
+            (SetProcessDpiAwarenessContextProc)(void*)GetProcAddress(H_USER32, "SetProcessDpiAwarenessContext");
         if (setDpiContext) {
             setDpiContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
             return;
@@ -189,7 +189,7 @@ static void onConfigChanged(GFileMonitor* monitor, GFile* file, GFile* otherFile
         return;
     }
 
-    guint64 now = g_get_monotonic_time() / 1000;
+    guint64 now = g_get_monotonic_time() / 1'000;
     if (now - lastConfigLoad > CONFIG_RELOAD_DEBOUNCE_MS) {
         loadConfig();
         applyPowerState();
@@ -298,7 +298,7 @@ static int acquireLock(void) {
                 long  oldPid = strtol(buf, &endPtr, 10);
                 if (oldPid > 0 && endPtr != buf) {
                     kill((pid_t)oldPid, SIGTERM);
-                    g_usleep((gulong)RESTART_DELAY_MS * 1000);
+                    g_usleep((gulong)RESTART_DELAY_MS * 1'000);
                 }
             }
             // Try again
@@ -312,12 +312,17 @@ static int acquireLock(void) {
         }
     }
 
-    // Write our PID
-    ftruncate(lockFd, 0);
-    lseek(lockFd, 0, SEEK_SET);
+    // Write our PID so a newer instance can signal us during takeover
+    if (ftruncate(lockFd, 0) != 0 || lseek(lockFd, 0, SEEK_SET) == (off_t)-1) {
+        close(lockFd);
+        return -1;
+    }
     char pidStr[32];
     snprintf(pidStr, sizeof(pidStr), "%d", getpid());
-    write(lockFd, pidStr, strlen(pidStr));
+    if (write(lockFd, pidStr, strlen(pidStr)) < 0) {
+        close(lockFd);
+        return -1;
+    }
 
     return lockFd; // keep open to hold the lock
 }

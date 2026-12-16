@@ -21,11 +21,13 @@
 # Local configuration that shouldn't be shared
 *.local
 
-### Zig ###
-# zig specific files
+### xmake ###
+# xmake specific files
 
-.zig-cache/
-zig-out/
+.xmake/
+build/
+dist/
+compile_commands.json
 
 ### Clion ###
 # clion editor specific files

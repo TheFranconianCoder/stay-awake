@@ -60,7 +60,7 @@ void loadConfig(void) {
         int tempMode  = 0;
 
         if (fwscanf_s(configFile, L"%d %d", &tempMode, &tempLimit) == 2) {
-            if (tempLimit >= 10 && tempLimit <= 86400) {
+            if (tempLimit >= 10 && tempLimit <= 86'400) {
                 idleLimit = tempLimit;
             }
             if (tempMode >= 0 && tempMode < MODE_COUNT) {
@@ -160,14 +160,12 @@ void loadConfig(void) {
         int  tempMode  = 0;
         char line[64]  = {0};
 
-        if (fgets(line, sizeof(line), file)) {
-            if (sscanf(line, "%d %d", &tempMode, &tempLimit) == 2) {
-                if (tempLimit >= 10 && tempLimit <= 86400) {
-                    idleLimit = tempLimit;
-                }
-                if (tempMode >= 0 && tempMode < MODE_COUNT) {
-                    globalMode = (AppMode)tempMode;
-                }
+        if (fgets(line, sizeof(line), file) && sscanf(line, "%d %d", &tempMode, &tempLimit) == 2) {
+            if (tempLimit >= 10 && tempLimit <= 86'400) {
+                idleLimit = tempLimit;
+            }
+            if (tempMode >= 0 && tempMode < MODE_COUNT) {
+                globalMode = (AppMode)tempMode;
             }
         }
         fclose(file);

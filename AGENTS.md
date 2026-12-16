@@ -3,12 +3,12 @@
 | Command | Description |
 |---------|-------------|
 | `task check` | Format + lint (clang-format, clang-tidy) |
-| `task build` | Check + compile (zig build, ReleaseSmall) |
+| `task build` | Check + compile (xmake, ReleaseSmall) |
 | `task build-linux` | Build for Linux |
-| `task build-windows` | Cross-compile for Windows |
+| `task build-windows` | Cross-compile for Windows (mingw-w64) |
 | `task run` | Build + launch binary |
 | `task run-linux` | Build + launch on Linux |
-| `task install-deps-linux` | Install Linux build dependencies |
+| `task install-deps` | Install build dependencies (GTK3 + mingw-w64) |
 | `task release VERSION=x.y.z` | Generate notes, tag, build, publish to GitHub |
 
 # Conventions
@@ -17,12 +17,12 @@
 - **Naming:** `camelBack` functions/vars, `PascalCase` types, `UPPER_CASE` constants
 - **Format:** LLVM style, 4-space indent, 120 col, Attach braces, left-aligned pointers
 - **Lint:** clang-tidy with warnings-as-errors
-- **Build:** Zig (build.zig); CMakeLists.txt for IDE analysis only
-- **Tools:** mise manages zig, gh, cmake, ninja
+- **Build:** xmake (xmake.lua); artifacts are written to `dist/`
+- **Tools:** mise manages xmake, gh
 
 # Stack
 
-C → Zig → Win32 (Windows) / GTK3 + GIO + AppIndicator (Linux) → Task/mise
+C → xmake → Win32 (Windows) / GTK3 + GIO + AppIndicator (Linux) → Task/mise
 
 # Platform
 

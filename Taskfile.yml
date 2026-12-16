@@ -35,39 +35,42 @@ tasks:
     cmds:
       - cmd: task linux:install-deps
         platforms: [linux]
+      - cmd: task windows:install-deps
+        platforms: [linux]
 
   build-linux:
-    desc: Build StayAwake for Linux (cross-compile from any OS)
+    desc: Build StayAwake for Linux
     cmds:
-      - mise x -- zig build
+      - mise x -- xmake f -p linux -a x86_64 -y
+      - mise x -- xmake
     sources:
       - src/*
+      - xmake.lua
 
   build-windows:
-    desc: Build StayAwake for Windows (cross-compile from any OS)
+    desc: Build StayAwake for Windows (cross-compile)
     cmds:
-      - |
-        if [ -f "./zig-out/bin/StayAwake-windows-x86_64.exe" ]; then
-          mv ./zig-out/bin/StayAwake-windows-x86_64.exe ./zig-out/bin/StayAwake-windows-x86_64.exe~
-        fi
-      - mise x -- zig build -Dtarget=x86_64-windows-gnu
+      - mise x -- xmake f -p windows -a x86_64 -y
+      - mise x -- xmake
     sources:
       - src/*
+      - xmake.lua
+      - resource.rc
 
   release:
     desc: "Create new release and publish on GitHub (Usage: task release VERSION=1.2.5)"
     cmds:
       - opencode run --command generate-release-notes
       - opencode run --command bump-version -- {{.VERSION}}
-      - git add src/app_state.h build.zig.zon resource.rc
+      - git add src/app_state.h resource.rc
       - 'git commit -m "chore: prepare release v{{.VERSION}}"'
       - git push
       - task: build-linux
       - task: build-windows
       - |
         mise x -- gh release create "v{{.VERSION}}" \
-          ./zig-out/bin/StayAwake-linux-x86_64 \
-          ./zig-out/bin/StayAwake-windows-x86_64.exe \
+          ./dist/StayAwake-linux-x86_64 \
+          ./dist/StayAwake-windows-x86_64.exe \
           --title "v{{.VERSION}}: $(cat release_title.txt)" \
           --notes-file release_notes.md
       - rm release_title.txt release_notes.md
